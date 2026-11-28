@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第1~11章 阶段性综合测试卷 · 答案与详解</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --blue:#3563e9; --green:#0f9d6e; --amber:#d97706; --red:#e11d48;
+    --line:#e6eaf2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.7; padding-bottom:40px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(244,246,251,.88); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line); padding:12px 0 10px;
+  }
+  .ttl{font-size:17px;font-weight:800;letter-spacing:.3px;margin:0 0 2px}
+  .sub{font-size:12.5px;color:var(--muted);margin:0}
+  .chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#4b5563;
+    font-size:13px; font-weight:600; padding:6px 13px; border-radius:999px;
+    cursor:pointer; transition:.18s;
+  }
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(53,99,233,.28)}
+  .chip.mask-on{background:var(--amber);border-color:var(--amber);color:#fff;box-shadow:0 4px 12px rgba(217,119,6,.28)}
+
+  /* ---------- 卷面情况 ---------- */
+  .note{
+    margin:12px 0 4px; background:#fff; border:1px solid var(--line);
+    border-left:4px solid var(--green); border-radius:12px; padding:10px 13px;
+    font-size:13.5px; color:#374151;
+  }
+  .note b{color:var(--green)}
+
+  /* ---------- 题目卡 ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:15px 15px 13px; margin:12px 0;
+    box-shadow:0 1px 2px rgba(16,24,40,.03);
+    transition:.2s;
+  }
+  .card:active{transform:scale(.997)}
+  .head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .no{
+    flex:0 0 auto; width:32px; height:32px; border-radius:10px;
+    background:#eef3fe; color:var(--blue); font-weight:800; font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ask{flex:1;font-size:15px;font-weight:600;line-height:1.6;padding-top:3px}
+  .tag{
+    flex:0 0 auto; font-size:11px; font-weight:700; padding:2px 8px;
+    border-radius:6px; margin-top:5px; background:#f1f5f9; color:#64748b;
+  }
+  .ans-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#e9f9f2; color:#0b7a55; border:1px solid #bfeedd;
+    font-weight:800; font-size:15px; padding:5px 12px; border-radius:10px;
+    margin:2px 0 10px; transition:filter .25s;
+  }
+  .ans-pill.ok{background:#e9f9f2;color:#0b7a55;border-color:#bfeedd}
+  .sol{padding-top:2px;transition:filter .28s}
+  .step{font-size:14.6px;color:#374151;padding:3px 0 3px 15px;position:relative}
+  .step::before{
+    content:""; position:absolute; left:2px; top:13px;
+    width:5px; height:5px; border-radius:50%; background:#c7d2e0;
+  }
+  .k{color:var(--blue);font-weight:700}
+  .g{color:var(--green);font-weight:700}
+  .r{color:var(--red);font-weight:700}
+  .trap{
+    margin-top:9px; background:#fff8ec; border:1px solid #f8e3bd;
+    border-radius:10px; padding:8px 11px; font-size:13.3px; color:#8a5b13; line-height:1.65;
+  }
+  .model{
+    margin-top:8px; background:#f2f6ff; border-radius:10px;
+    padding:8px 11px; font-size:13.3px; color:#2f4c96; line-height:1.65;
+  }
+  .fig{margin:10px 0 6px;background:#fbfcff;border:1px dashed #dbe3f3;border-radius:12px;padding:6px}
+  .fig svg{display:block;width:100%;height:auto}
+
+  /* ---------- 遮罩自测模式 ---------- */
+  body.mask .ans-pill{filter:blur(7px);cursor:pointer}
+  body.mask .sol{filter:blur(6px);pointer-events:none;user-select:none}
+  body.mask .trap,body.mask .model{display:none}
+  body.mask .card.revealed .ans-pill{filter:none}
+  body.mask .card.revealed .sol{filter:none;pointer-events:auto;user-select:auto}
+  body.mask .card.revealed .trap,body.mask .card.revealed .model{display:block}
+
+  footer{
+    text-align:center; font-size:12.5px; color:#9aa3b2;
+    padding:22px 0 10px; line-height:1.9;
+  }
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="ttl">第1~11章 阶段性综合测试卷</p>
+    <p class="sub">24 题 · 答案 + 详细解析 · 数学</p>
+    <div class="chips">
+      <button class="chip on" data-f="all">全部 24</button>
+      <button class="chip" data-f="choice">选择题 1–15</button>
+      <button class="chip" data-f="blank">填空题 16–20</button>
+      <button class="chip" data-f="solve">解答题 21–24</button>
+      <button class="chip" id="maskBtn">👁 遮挡自测</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="note">
+    你在卷面已作答：<b>1. C ✔　2. B ✔　3. D ✔</b>　三题全对，集合、充要条件、象限符号这一轮稳。
+  </div>
+  <div id="list"></div>
+</div>
+
+<footer>
+  共 24 题 · 点顶栏「遮挡自测」可先自己做，再点卡片显形<br>
+  错题建议只记三样：题号 · 卡在哪一步 · 下次必查什么
+</footer>
+
+<script>
+const QS = [
+/* ============ 选择题 ============ */
+{n:1,t:'choice',ask:'设集合 M = {x∈N | |x| ≤ 2}，N = {2,6}，则 M∩N 等于',ans:'C　{2}',
+sol:['|x| ≤ 2 解出 <span class="k">−2 ≤ x ≤ 2</span>；再把范围里的自然数挑出来（N 含 0）→ M = {0, 1, 2}',
+     '交集取公共元素：{0,1,2} ∩ {2,6} = <span class="g">{2}</span>'],
+trap:'N 是自然数集，含 0；别把 N 当成整数集，也别漏 0 后误选 A。',
+model:'看到 x∈N → 先把范围解出来，再按集合名筛元素'},
+{n:2,t:'choice',ask:'“2ˣ ≥ 2”是“1 ≤ x < 3”的',ans:'B　必要不充分条件',
+sol:['2ˣ ≥ 2 ⟺ x ≥ 1（底数 2 > 1，单调递增，不用变号）',
+     '“1 ≤ x < 3” ⊂ “x ≥ 1”：小范围能推大范围，<span class="k">反过来推不出</span>（x = 5 满足 x ≥ 1 但不在 [1,3)）',
+     '所以是<span class="g">必要不充分</span>'],
+trap:'判断方向只问一句：谁的范围小？小的推大的。别记“小充分大必要”记成反向。',
+model:'充要条件 → 先各解出解集，再看谁包含谁'},
+{n:3,t:'choice',ask:'已知 x ∈ (3π, 7π/2)，则',ans:'D　sin2x > 0',
+sol:['3π 相当于 π（减去 2π 不变），7π/2 相当于 3π/2 → x 在<span class="k">第三象限</span>',
+     '第三象限：sin x < 0，cos x < 0，tan x > 0 → <span class="r">A、B、C 全排除</span>',
+     '再看 2x：x 从 3π 到 3.5π，则 2x 从 <span class="k">6π 到 7π</span>，即等价于 (0, π) → sin 2x > 0 ✓'],
+trap:'第三象限 tan 是正的（不是负），C 就是专门骗这个；2x 要把区间两端一起乘 2，不能只算一边。',
+model:'给区间判符号 → 先减 2π 归到 (0,2π)，再看翻倍后的区间'},
+{n:4,t:'choice',ask:'圆锥侧面展开图是面积为 2π 的半圆，底面半径为',ans:'B　1',
+sol:['设母线 l。半圆面积 ½πl² = 2π → l² = 4 → <span class="k">l = 2</span>',
+     '展开半圆的弧长 = 底面圆周长：πl = 2πr → 2π = 2πr → <span class="g">r = 1</span>'],
+trap:'展开图的半径是母线 l，不是底面半径 r，两个符号千万别混。',
+model:'圆锥展开 → 弧长 = 底面周长，半径 = 母线'},
+{n:5,t:'choice',ask:'y = √(−x² + x + 6) + 1/(x−1) 的定义域为',ans:'B　[−2,1) ∪ (1,3]',
+sol:['根号内 ≥ 0：−x² + x + 6 ≥ 0 → x² − x − 6 ≤ 0 → (x−3)(x+2) ≤ 0 → <span class="k">−2 ≤ x ≤ 3</span>',
+     '分母 ≠ 0：x − 1 ≠ 0 → <span class="k">x ≠ 1</span>',
+     '两条一取交集：<span class="g">[−2,1) ∪ (1,3]</span>'],
+trap:'两个条件要同时满足（取交集），不是分开写；−2 和 3 能取到（实心），1 必须挖掉。',
+model:'定义域 → 根号内 ≥ 0 + 分母 ≠ 0，最后取交集'},
+{n:6,t:'choice',ask:'抛物线 2y + 3x² = 0 的准线方程为',ans:'C　y = 1/6',
+sol:['整理成标准形：3x² = −2y → x² = <span class="k">−(2/3)y</span>，对比 x² = 2py 得 2p = −2/3 → p = −1/3',
+     '准线 y = −p/2 = <span class="g">1/6</span>'],
+trap:'焦点在 y 轴上，准线是一条横线 y = ⋯，别手滑写成 x = ⋯；开口向下，准线就在 x 轴上方。',
+model:'抛物线 → 先化标准形定 2p，再套焦点/准线公式'},
+{n:7,t:'choice',ask:'f(x) = x² − 2024x，若 f(m) = f(n) 且 m ≠ n，则 f(m+n) =',ans:'C　0',
+sol:['对称轴 x = −b/(2a) = 2024/2 = <span class="k">1012</span>',
+     'f(m) = f(n) 且 m ≠ n → m、n 关于 x = 1012 对称 → (m+n)/2 = 1012 → <span class="k">m+n = 2024</span>',
+     'f(2024) = 2024² − 2024×2024 = <span class="g">0</span>'],
+trap:'别去硬解 m、n 具体是多少（解不出唯一值）；只用到“和”，用对称轴一步到位。',
+model:'二次函数 f(m)=f(n) → 立刻写 m+n = 2×对称轴'},
+{n:8,t:'choice',ask:'A(−2,1)，B(3,−2)，且 →AP = 4→PB，则 P 的坐标为',ans:'C　(2, −7/5)',
+sol:['→AP = 4→PB 说明 P 在 AB 之间，AP : PB = <span class="k">1 : 4</span>（P 更靠近 B）',
+     '定比分点：P = (A + 4B)/5 = ((−2 + 12)/5, (1 − 8)/5) = <span class="g">(2, −7/5)</span>'],
+trap:'系数别放反：AP = 4PB 时，B 的系数才是 4；也可设 P(x,y) 列方程组验证。',
+model:'向量倍分 → 用定比分点公式，先看清谁靠谁'},
+{n:9,t:'choice',ask:'直线 x + (1+m)y − 2 = 0 与 mx + 2y + 4 = 0 平行，则 m =',ans:'A　1',
+sol:['平行条件 A₁B₂ − A₂B₁ = 0：1×2 − m(1+m) = 0 → m² + m − 2 = 0 → m = <span class="k">1 或 −2</span>',
+     '<span class="r">代回去验算（关键一步）：</span>',
+     'm = 1：x + 2y − 2 = 0 与 x + 2y + 4 = 0，方向同、截距不同 → <span class="g">真平行 ✓</span>',
+     'm = −2：x − y − 2 = 0 与 −2x + 2y + 4 = 0，后者整体除以 −2 就是前者 → <span class="r">完全重合 ✗</span>',
+     '所以只留 <span class="g">m = 1</span>，选 A（D 就是重合陷阱）'],
+trap:'“斜率相等”只保证方向一致，还要排除重合；重合的特征是 x、y 系数和常数项成同一个倍数。',
+model:'两线平行 → 先令系数成比例，再验常数项不成同一倍数',
+fig:'<svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><g stroke="#c9d4e6" stroke-width="1.4" fill="none"><line x1="10" y1="100" x2="120" y2="30"/><line x1="10" y1="72" x2="120" y2="2"/></g><circle cx="28" cy="88" r="3" fill="#3563e9"/><circle cx="88" cy="48" r="3" fill="#3563e9"/><text x="14" y="122" font-size="11" fill="#0f9d6e" font-weight="700">m=1 平行</text><text x="60" y="122" font-size="10" fill="#94a3b8">分开、永不相交</text><g><line x1="180" y1="100" x2="290" y2="30" stroke="#3563e9" stroke-width="4"/><line x1="180" y1="100" x2="290" y2="30" stroke="#f59e0b" stroke-width="3.4" stroke-dasharray="10 8"/></g><text x="184" y="122" font-size="11" fill="#e11d48" font-weight="700">m=−2 重合</text><text x="228" y="122" font-size="10" fill="#94a3b8">叠成一根</text></svg>'},
+{n:10,t:'choice',ask:'若角 α 的终边在直线 y = −2x 上，则 sin α 等于',ans:'C　2√5/5 或 −2√5/5',
+sol:['直线是<span class="k">双向</span>的，穿过第二、第四象限 → 结果一定一正一负（直接排除 D）',
+     '第二象限取点 (−1, 2)：r = √(1+4) = √5，sin α = 2/√5 = <span class="k">2√5/5</span>',
+     '第四象限取点 (1, −2)：sin α = <span class="k">−2√5/5</span>',
+     '合起来选 <span class="g">C</span>'],
+trap:'看到“终边在直线上”就要想到两条射线；只有说“终边在射线上”才是一个符号。',
+model:'终边在直线上 → 两个象限、两种符号，各取一个整数点算 y/r',
+fig:'<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg"><g stroke="#dbe3f3" stroke-width="1"><line x1="0" y1="85" x2="300" y2="85"/><line x1="150" y1="0" x2="150" y2="170"/></g><line x1="105" y1="5" x2="190" y2="165" stroke="#3563e9" stroke-width="3"/><circle cx="125" cy="45" r="4.5" fill="#e11d48"/><circle cx="175" cy="135" r="4.5" fill="#e11d48"/><text x="88" y="40" font-size="11.5" fill="#e11d48" font-weight="700">(−1, 2)</text><text x="182" y="132" font-size="11.5" fill="#e11d48" font-weight="700">(1, −2)</text><text x="42" y="34" font-size="11" fill="#94a3b8">第二象限</text><text x="196" y="152" font-size="11" fill="#94a3b8">第四象限</text><text x="4" y="30" font-size="11" fill="#3563e9" font-weight="700">y = −2x</text></svg>'},
+{n:11,t:'choice',ask:'(1/27)^(−1/3) + ½·lg2 + lg√5 =',ans:'B　7/2',
+sol:['(1/27)^(−1/3) = 27^(1/3) = <span class="k">3</span>（负指数先取倒数，1/3 次方就是开立方）',
+     '½lg2 = lg 2^(1/2) = lg√2；再 + lg√5',
+     'lg√2 + lg√5 = lg√10 = <span class="k">½</span>',
+     '合计 3 + ½ = <span class="g">7/2</span>'],
+trap:'½ 是系数不是底数，别写成 lg(½ × 2)；lg√10 = ½ 这个要背下来。',
+model:'对数运算 → 系数塞进真数当指数，再把同底对数相乘合并'},
+{n:12,t:'choice',ask:'3 男 3 女中选 3 名代表，至少 1 名女生的选法有',ans:'B　19',
+sol:['正着数要分 1女、2女、3女 三类；<span class="k">反着数只用一步</span>',
+     '全部选法 C₆³ = 20，全是男生 C₃³ = 1',
+     '<span class="g">20 − 1 = 19</span>'],
+trap:'“至少”先想反面；别把 C₆³ 算成 6×5×4 = 120（那是排列，组合要除 3!）。',
+model:'“至少一个” → 总数 − 一个都没有'},
+{n:13,t:'choice',ask:'圆心在直线 3x − y − 4 = 0 上，且与两坐标轴都相切的圆有',ans:'C　2 个',
+sol:['与两坐标轴都相切 → 圆心到两轴距离相等 → 圆心在 <span class="k">y = x 或 y = −x</span> 上（两种情况，别漏）',
+     '与 y = x 联立：3x − x − 4 = 0 → x = 2 → 圆心 (2,2)，r = 2 ✓',
+     '与 y = −x 联立：3x + x − 4 = 0 → x = 1 → 圆心 (1,−1)，r = 1 ✓',
+     '两个都成立 → <span class="g">2 个</span>'],
+trap:'“被两条坐标轴截/切”要算两条角平分线；只算 y = x 会误选成 1 个。',
+model:'与两轴相切 → 圆心在两条角平分线上，分别求交点'},
+{n:14,t:'choice',ask:'双曲线 x² − y²/b² = 1（b>0）的焦距为 4，则渐近线为',ans:'C　y = ±√3 x',
+sol:['焦距 2c = 4 → <span class="k">c = 2</span>；由方程 a = 1',
+     'b² = c² − a² = 4 − 1 = <span class="k">3</span> → b = √3',
+     '渐近线 y = ±(b/a)x = <span class="g">±√3 x</span>'],
+trap:'题目给的是“焦距”= 2c，不是 c；另外 a 在 x² 下面，横向双曲线渐近线斜率是 b/a。',
+model:'双曲线 → 先 c² = a² + b² 定参数，再套 y = ±(b/a)x'},
+{n:15,t:'choice',ask:'(√x − 2/√x)⁶ 展开式中的常数项为',ans:'A　−160',
+sol:['通项：T(r+1) = C₆ʳ (√x)^(6−r) · (−2/√x)ʳ',
+     'x 的指数 = (6−r)/2 − r/2 = <span class="k">3 − r</span>，常数项令 3 − r = 0 → <span class="k">r = 3</span>',
+     '系数 = C₆³ × (−2)³ = 20 × (−8) = <span class="g">−160</span>'],
+trap:'(−2)ʳ 的负号别丢，r = 3 是奇数，结果是负的；D（160）就是丢符号的答案。',
+model:'二项式常数项 → 写通项、合并指数、令指数 = 0'}
+];
+</script>
+<script>
+/* 填空题与解答题 */
+QS.push(
+{n:16,t:'blank',ask:'已知 9, 10, 11, x, 10 的平均数是 10，则方差为＿＿',ans:'2/5（0.4）',
+sol:['平均数：9+10+11+x+10 = 50 → <span class="k">x = 10</span>',
+     '方差 s² = [(9−10)² + 0² + (11−10)² + 0² + 0²] / 5 = 2/5 = <span class="g">0.4</span>'],
+trap:'除以的是 5（数据个数），不是 4；平方前先减平均数，别拿原数平方。',
+model:'方差 → 先求平均，再算偏差平方和，最后除以个数'},
+{n:17,t:'blank',ask:'{aₙ} 是等差数列，a₁ = 1，a₃ = 8，则 log₃(2a₂) = ＿＿',ans:'2',
+sol:['等差中项：2a₂ = a₁ + a₃ = 1 + 8 = <span class="k">9</span>',
+     'log₃9 = <span class="g">2</span>'],
+trap:'不用先求公差 d（求也行：d = 7/2，a₂ = 9/2，2a₂ = 9，一样）；关键是看到 a₁、a₂、a₃ 直接用中项。',
+model:'等差数列三项相邻 → 中项×2 = 两端之和'},
+{n:18,t:'blank',ask:'正项等比数列 {aₙ} 的公比为 2，且 a₂·a₁₀ = 16，则 a₉ = ＿＿',ans:'32',
+sol:['等比中项：a₂·a₁₀ = a₆² → a₆² = 16 → <span class="k">a₆ = 4</span>（正项数列取正）',
+     'a₉ = a₆·q³ = 4 × 8 = <span class="g">32</span>'],
+trap:'开方时因为“正项”才敢只取 4；下标关系 a₂ 与 a₁₀ 关于 a₆ 对称（2+10 = 6+6）。',
+model:'等比数列 → 下标和相等，乘积就相等'},
+{n:19,t:'blank',ask:'已知复数 (1 − 2i)(m + i) 是纯虚数，则实数 m = ＿＿',ans:'−2',
+sol:['展开：(1 − 2i)(m + i) = m + i − 2mi − 2i² = <span class="k">(m + 2) + (1 − 2m)i</span>（用 i² = −1）',
+     '纯虚数要求实部为 0：m + 2 = 0 → <span class="g">m = −2</span>',
+     '检验虚部 1 − 2m = 5 ≠ 0 ✓（若也为 0 就是 0，不算纯虚数）'],
+trap:'纯虚数必须“实部 = 0 且 虚部 ≠ 0”，两步都要写；i² 要换成 −1 再合并。',
+model:'复数分类 → 先算成 a + bi，再按实部/虚部条件列方程'},
+{n:20,t:'blank',ask:'正四面体 S–ABC 的棱长为 a，则它的体积是＿＿',ans:'√2/12 · a³',
+sol:['底面正三角形面积 S = (√3/4)a²',
+     '高：顶点在底面中心正上方，中心到顶点距离 (√3/3)a → h = √(a² − a²/3) = <span class="k">(√6/3)a</span>',
+     'V = ⅓Sh = ⅓ × (√3/4)a² × (√6/3)a = <span class="g">(√2/12)a³</span>'],
+trap:'高不是棱长 a，也不是 a/2；中心到底面顶点的距离是 (√3/3)a（外接半径），不是 (√3/6)a。',
+model:'正四面体 → 底面积 × 高 ÷ 3，高用“棱–外接半径–高”的直角三角形求'},
+{n:21,t:'solve',ask:'某电子厂每件成本 18 元，月销量 y（万件）与单价 x（元）满足 y = −2x + 100，利润 = (售价 − 成本) × 销量。<br>(1) 写出月利润 z（万元）与 x 的函数关系式；(2) 单价多少元时月利润 350 万元？单价多少时利润最大，最大多少？',ans:'(1) z = −2x² + 136x − 1800（18 ≤ x < 50）　(2) 25 元或 43 元；x = 34 元时最大 512 万元',
+sol:['<b>(1)</b> 单件利润 = (x − 18) 元，销量 = (−2x + 100) 万件，两者相乘：',
+     'z = (x − 18)(−2x + 100) = <span class="k">−2x² + 136x − 1800</span>（实际意义要求 18 ≤ x < 50）',
+     '<b>(2) 解 350：</b>−2x² + 136x − 1800 = 350 → x² − 68x + 1075 = 0 → (x − 25)(x − 43) = 0 → <span class="k">x = 25 或 43</span>',
+     '<b>求最值：</b>配方 z = −2(x − 34)² + 512；−2 < 0 且 34 在范围内',
+     '→ <span class="g">x = 34 元时 z 最大 = 512 万元</span>'],
+trap:'①“万件 × 元”得万元，单位不用再换算；②两问都要答全（350 万有两个单价）；③别忘写定义域 18 ≤ x < 50。',
+model:'利润最值 → 列 z = (售价 − 成本)×销量，配方求顶点，两问两答'},
+{n:22,t:'solve',ask:'D 为 △ABC 边 BC 上一点，AB : BC : CA = 1 : √3 : 1。<br>(1) 求角 A；(2) 若 △ABC 面积为 √3 且 ∠ADC = 45°，求 BD。',ans:'(1) A = 120°　(2) BD = √3 − 1',
+sol:['<b>(1)</b> 设 AB = k，BC = √3k，CA = k，用余弦定理：',
+     'cos A = (k² + k² − 3k²)/(2·k·k) = <span class="k">−1/2</span> → <span class="g">A = 120°</span>',
+     '<b>(2)</b> 面积：½·AB·AC·sin120° = (√3/4)k² = √3 → k² = 4 → <span class="k">k = 2</span>',
+     '等腰（AB = AC）→ ∠B = ∠C = 30°；BC = 2√3',
+     '△ABD 中 ∠B = 30°，∠ADB = 180° − 45° = <span class="k">135°</span> → ∠BAD = 15°',
+     '正弦定理：BD / sin15° = AB / sin135° → BD = 2 × [(√6−√2)/4] ÷ (√2/2) = <span class="g">√3 − 1</span>'],
+trap:'∠ADB 与 ∠ADC 互为补角（一平角），别都当成 45°；sin15° = (√6−√2)/4 要背。',
+model:'解三角形 → 比例设 k 用余弦定理定角，再用面积定 k，最后正弦定理求边'},
+{n:23,t:'solve',ask:'等差数列 {aₙ} 中 a₁ = 20，前 n 项和 Sₙ，且 S₁₀ = S₁₅。<br>(1) 求公差 d；(2) n 取何值时 Sₙ 最大？并求最大值。',ans:'(1) d = −5/3　(2) n = 12 或 13，最大值 130',
+sol:['<b>(1)</b> 用 Sₙ = na₁ + n(n−1)d/2：',
+     'S₁₀ = 200 + 45d，S₁₅ = 300 + 105d',
+     '令相等：200 + 45d = 300 + 105d → 60d = −100 → <span class="g">d = −5/3</span>',
+     '<b>(2)</b> 通项 aₙ = 20 + (n−1)(−5/3) = <span class="k">(65 − 5n)/3</span>',
+     'a₁₃ = 0，前 12 项为正、第 13 项为 0、之后为负 → 和到 12 与 13 一样大',
+     'S₁₃ = 13×20 + 78×(−5/3) = 260 − 130 = <span class="g">130</span>'],
+trap:'d < 0 时“最后一项非负”处取最大，a₁₃ = 0 说明 n = 12 和 13 并列，两个都要写；只写 12 会丢分。',
+model:'等差数列最值 → d<0 找最后一个非负项，n 取 k 与 k+1 并列'},
+{n:24,t:'solve',ask:'椭圆 x²/a² + y²/b² = 1（a>b>0）左、右焦点 F₁、F₂，点 P 在椭圆上且 |PF₁| + |PF₂| = 8，离心率 e = 1/2。过右焦点 F₂ 作垂直于 x 轴的直线 l 交椭圆于 A、B。<br>(1) 求标准方程；(2) 若 △PAB 面积为 15，求 P 坐标；(3) 求 △PAB 面积最大值。',ans:'(1) x²/16 + y²/12 = 1　(2) P(−3, ±√21/2)　(3) 最大值 18',
+sol:['<b>(1)</b> 椭圆定义：2a = 8 → <span class="k">a = 4</span>；e = c/a = 1/2 → c = 2',
+     'b² = a² − c² = 16 − 4 = 12 → <span class="g">x²/16 + y²/12 = 1</span>',
+     '<b>(2)</b> F₂(2,0)，l：x = 2，代入得 4/16 + y²/12 = 1 → y² = 9 → y = ±3 → <span class="k">|AB| = 6</span>',
+     'P(x₀,y₀) 到 l 的距离 d = |x₀ − 2|；½×6×|x₀−2| = 15 → |x₀−2| = 5 → x₀ = 7（不在椭圆上，舍）或 <span class="k">x₀ = −3</span>',
+     '代入椭圆：9/16 + y₀²/12 = 1 → y₀² = 21/4 → <span class="g">P(−3, ±√21/2)</span>',
+     '<b>(3)</b> S = 3|x₀ − 2|，x₀ ∈ [−4,4]；|x₀ − 2| 在 <span class="k">x₀ = −4</span> 时最大为 6 → S最大 = <span class="g">18</span>'],
+trap:'①焦距/长轴别混：题给“和 = 8”是 2a；②(2) 必须验证点在椭圆上，x₀ = 7 要舍；③(3) 用“底 AB 固定、高随 P 变”最快，别去硬算面积公式。',
+model:'椭圆焦点三角形/面积 → 先定 a、b、c，再“底固定 × 高变化”，最后在顶点处取最值'}
+);
+</script>
+
+<script>
+const list = document.getElementById('list');
+let filter = 'all';
+
+function render(){
+  const html = QS.filter(q => filter === 'all' || q.t === filter).map(q => {
+    const tagTxt = q.t === 'choice' ? '选择' : q.t === 'blank' ? '填空' : '解答';
+    return `
+    <section class="card" data-t="${q.t}">
+      <div class="head">
+        <div class="no">${q.n}</div>
+        <div class="ask">${q.ask}</div>
+        <div class="tag">${tagTxt}</div>
+      </div>
+      <div class="ans-pill">答案　${q.ans}</div>
+      <div class="sol">
+        ${q.sol.map(s => `<div class="step">${s}</div>`).join('')}
+      </div>
+      ${q.fig ? `<div class="fig">${q.fig}</div>` : ''}
+      ${q.trap ? `<div class="trap"><b>易错：</b>${q.trap}</div>` : ''}
+      ${q.model ? `<div class="model"><b>一句话模型：</b>${q.model}</div>` : ''}
+    </section>`;
+  }).join('');
+  list.innerHTML = html;
+}
+render();
+
+document.querySelectorAll('.chip[data-f]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.chip[data-f]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    filter = btn.dataset.f;
+    render();
+  };
+});
+
+const maskBtn = document.getElementById('maskBtn');
+maskBtn.onclick = () => {
+  const on = document.body.classList.toggle('mask');
+  maskBtn.classList.toggle('mask-on', on);
+  maskBtn.textContent = on ? '🙈 正在遮挡（点卡片显形）' : '👁 遮挡自测';
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('revealed'));
+};
+
+document.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card || !document.body.classList.contains('mask')) return;
+  if (e.target.closest('.sol')) return;
+  card.classList.toggle('revealed');
+});
+</script>
+</body>
+</html>
